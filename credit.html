@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ledger - Credit Ledger</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>Smart Ledger</header>
+  <nav>
+    <a href="index.html">Billing</a>
+    <a href="credit.html" class="active">Credit Ledger</a>
+    <a href="stock.html">Stock</a>
+    <a href="insights.html">Reports</a>
+  </nav>
+  <main>
+    <section class="card">
+      <h2>Add credit or payment</h2>
+      <form id="creditForm">
+        <input id="customer" placeholder="Customer name" required>
+        <input type="number" id="amount" placeholder="Amount" min="0.01" step="any" required>
+        <select id="type">
+          <option value="credit">Credit given</option>
+          <option value="payment">Payment received</option>
+        </select>
+        <button>Save</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Customer balances</h2>
+      <table>
+        <thead><tr><th>Customer</th><th>Balance to collect (₹)</th></tr></thead>
+        <tbody id="balanceBody"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="js/storage.js"></script>
+  <script src="js/credit.js"></script>
+</body>
+</html>

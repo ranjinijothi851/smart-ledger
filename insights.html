@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ledger - Reports</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>Smart Ledger</header>
+  <nav>
+    <a href="index.html">Billing</a>
+    <a href="credit.html">Credit Ledger</a>
+    <a href="stock.html">Stock</a>
+    <a href="insights.html" class="active">Reports</a>
+  </nav>
+  <main>
+    <section class="card"><h2>Today's sales</h2><p class="big">₹<span id="todaySales"></span></p></section>
+    <section class="card"><h2>Money to collect</h2><p class="big">₹<span id="pending"></span></p></section>
+    <section class="card"><h2>Best selling items</h2><ul id="bestList"></ul></section>
+    <section class="card"><h2>Restock soon</h2><ul id="lowList"></ul></section>
+  </main>
+  <script src="js/storage.js"></script>
+  <script src="js/insights.js"></script>
+</body>
+</html>
