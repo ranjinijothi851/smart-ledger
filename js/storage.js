@@ -34,3 +34,13 @@ function getBalances() {
   });
   return balances;
 }
+
+// Send visitors to the login page if they have not logged in
+if (sessionStorage.getItem("loggedIn") !== "yes") {
+  location.replace("login.html");
+}
+
+function logout() {
+  sessionStorage.removeItem("loggedIn");
+  location.href = "login.html";
+}
