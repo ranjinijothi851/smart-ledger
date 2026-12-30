@@ -19,9 +19,10 @@
     <section class="card">
       <h2>New bill</h2>
       <button type="button" id="voiceButton">🎤 Speak item</button>
-      <p id="voiceMessage">Say: item, quantity, price. Example: "rice 2 50"</p>
+      <p id="voiceMessage">Say item and quantity: "rice 2". For a new item, add the price: "rice 2 50"</p>
       <form id="itemForm">
-        <input id="name" placeholder="Item name" required>
+        <input id="name" list="itemList" placeholder="Item name" autocomplete="off" required>
+        <datalist id="itemList"></datalist>
         <input type="number" id="quantity" placeholder="Quantity" min="0.01" step="any" required>
         <input type="number" id="price" placeholder="Price of one" min="0" step="any" required>
         <button>Add item</button>

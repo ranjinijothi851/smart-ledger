@@ -21,12 +21,13 @@
       <form id="stockForm">
         <input id="name" placeholder="Item name" required>
         <input type="number" id="quantity" placeholder="Quantity in shop" min="0" step="any" required>
+        <input type="number" id="price" placeholder="Price of one" min="0" step="any" required>
         <button>Save</button>
       </form>
     </section>
     <section class="card">
       <table>
-        <thead><tr><th>Item</th><th>Quantity</th><th>Status</th></tr></thead>
+        <thead><tr><th>Item</th><th>Quantity</th><th>Price (₹)</th><th>Status</th></tr></thead>
         <tbody id="stockBody"></tbody>
       </table>
     </section>

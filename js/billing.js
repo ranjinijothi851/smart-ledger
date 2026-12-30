@@ -24,6 +24,18 @@ function showBill() {
   return total;
 }
 
+// Suggest saved items, and fill the price when one is chosen
+load("stock").forEach(function (s) {
+  const option = document.createElement("option");
+  option.value = s.name;
+  document.getElementById("itemList").appendChild(option);
+});
+
+document.getElementById("name").addEventListener("input", function (event) {
+  const found = load("stock").find(function (s) { return same(s.name, event.target.value); });
+  if (found && found.price !== undefined) document.getElementById("price").value = found.price;
+});
+
 document.getElementById("itemForm").addEventListener("submit", function (event) {
   event.preventDefault();
   items.push({
