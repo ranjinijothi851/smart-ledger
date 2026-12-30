@@ -54,6 +54,10 @@ function finishBill(isCredit) {
   if (isCredit && !customer) return alert("Enter the customer name.");
 
   const total = showBill();
+  const paid = Number(document.getElementById("paid").value); // empty means 0
+  if (isCredit && (paid < 0 || paid >= total)) {
+    return alert("Paid amount must be less than the total. If fully paid, save as cash bill.");
+  }
   const date = new Date().toDateString();
 
   const bills = load("bills");
@@ -70,13 +74,17 @@ function finishBill(isCredit) {
   if (isCredit) {
     const credits = load("credits");
     credits.push({ customer: customer, amount: total, type: "credit", date: date });
+    if (paid > 0) {
+      credits.push({ customer: customer, amount: paid, type: "payment", date: date });
+    }
     save("credits", credits);
   }
 
   items = [];
   document.getElementById("customer").value = "";
+  document.getElementById("paid").value = "";
   showBill();
-  alert("Bill saved.");
+  alert(isCredit ? "Bill saved. Still to pay: ₹" + (total - paid).toFixed(2) : "Bill saved.");
 }
 
 document.getElementById("cashButton").onclick = function () { finishBill(false); };
